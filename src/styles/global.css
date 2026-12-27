@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+:root {
+  --fondo: #faf4ed;
+  --tarjeta: #fffaf3;
+  --text: #575279;
+  --suave: #6e6a86;
+  --acento: #286983;
+  --borde: #dfdad9;
+}
+
+:root[data-tema"moon"] {
+  --fondo: #232136;
+  --tarjeta: #2a273f;
+  --texto: #e0def4;
+  --suave: #908caa;
+  --acento: #c4a7e7;
+  --borde: #44415a;
+}
+
+@theme inline {
+  --color-fondo: var (--fondo);
+  --color-tarjeta: var (--tarjeta);
+  --color-texto: var (--texto);
+  --color-suave: var (--suave);
+  --color-acento: var (--acento);
+  --color-borde: var (--borde);
+}

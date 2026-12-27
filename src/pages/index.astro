@@ -1,4 +1,5 @@
 ---
+import "../styles/global.css";
 const titulo = "Mis postulaciones";
 ---
 <!doctype html>
@@ -8,8 +9,8 @@ const titulo = "Mis postulaciones";
     <meta name="viewport" content = "width=device-width, initial-scale=1" />
     <title>{titulo}</title>
   </head>
-  <body>
-    <h1>{titulo}</h1>
-    <p>Todavia no cargaste ningún CV</p>
+  <body class="min-h-scren bg-fondo p-4 text-texto">
+    <h1 class="text-2x1 font-bold text-acento">{titulo}</h1>
+    <p class="mt-2 text-suave">Todavia no cargaste ningún CV</p>
   </body>
 </html>
