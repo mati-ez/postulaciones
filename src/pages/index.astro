@@ -8,6 +8,11 @@ const titulo = "Mis postulaciones";
     <meta charset="utf-8" />
     <meta name="viewport" content = "width=device-width, initial-scale=1" />
     <title>{titulo}</title>
+    <script is:inline>
+      const guardado = localStorage.getItem("tema");
+      const oscuro = matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.tema = guardado ?? (oscuro ? "moon" : "dawn");
+    </script>
   </head>
   <body class="min-h-screen bg-fondo p-4 text-texto transition-colors duration-300">
     <button id="btnTema" type="button" class="rounded-full border border-borde bg-tarjeta px-4 py-2 transition active:scale-90">
@@ -20,7 +25,9 @@ const titulo = "Mis postulaciones";
       const boton = document.querySelector("#btnTema");
       
       boton?.addEventListener("click", () => {
-        raiz.dataset.tema = raiz.dataset.tema === "moon" ? "" : "moon";
+        const nuevo = raiz.dataset.tema === "moon" ? "dawn" : "moon";
+        raiz.dataset.tema = nuevo;
+        localStorage.setItem("tema", nuevo);
       });
     </script>
   </body>
