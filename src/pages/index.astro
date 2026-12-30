@@ -49,6 +49,17 @@ const titulo = "Mis postulaciones";
         raiz.dataset.tema = nuevo;
         localStorage.setItem("tema", nuevo);
       });
+      const formulario = document.querySelector<HTMLFormElement>("#formCv");
+
+      formulario?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const datos = Object.fromEntries(new FormData (formulario));
+      const cvs = JSON.parse(localStorage.getItem("cvs") ?? "[]");
+      cvs.unshift({ id: crypto.randomUUID(), ... datos});
+      localStorage.setItem("cvs", JSON.stringify(cvs));
+      formulario.reset();
+      });
     </script>
   </body>
 </html>
+
