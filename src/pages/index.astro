@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 const titulo = "Mis postulaciones";
+const estados = ["Enviado", "Entrevista", "Oferta", "Rechazado", "Sin respuesta"];
 ---
 <!doctype html>
 <html lang="es-AR">
@@ -34,6 +35,11 @@ const titulo = "Mis postulaciones";
       <label class="flex flex-col gap-1 text-sm text-suave">
         Fecha de envío
         <input name="fecha" type="date" class="rounded-lg border border-borde bg-tarjeta p-2 text-base text-texto" />
+      </label>
+
+      <label class="flex flex-col gap-1 text-sm text-suave">Estado <select name="estado" class="rounded-lg border border-borde bg-tarjeta p-2 text-base text-texto">
+          {estados.map((estado) => <option>{estado}</option>)}
+        </select>
       </label>
 
       <button class="rounded-lg bg-acento p-2 font-bold text-fondo transition active:scale-95">
